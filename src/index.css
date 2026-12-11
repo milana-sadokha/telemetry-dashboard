@@ -89,3 +89,25 @@ main {
   background: var(--accent);
   border-radius: 3px;
 }
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.trend {
+  flex: 1;
+  margin-top: 12px;
+}
+
+.chart {
+  width: 100%;
+  height: 50px;
+}
+
+.chart polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
