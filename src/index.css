@@ -6,10 +6,10 @@
 }
 
 body {
-  margin: 0,
+  margin: 0;
   background: var(--bg);
   color: var(--text);
-  front-family: sans-serif;
+  font-family: sans-serif;
 }
 
 .layout {
@@ -38,4 +38,29 @@ body {
 .active {
   background: var(--accent);
   color: white;
+}
+
+main {
+  flex: 1;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card-name {
+  font-size: 13px;
+}
+
+.card-value {
+  font-size: 30px;
+  font-weight: bold;
 }
