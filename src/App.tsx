@@ -2,6 +2,7 @@ import Menu  from './Menu'
 import Card from './Card'
 import Live from './Live'
 import Trend from './Trend'
+import PerCore from './PerCore'
 
 function App() {
     return (
@@ -19,6 +20,7 @@ function App() {
                 </div>
                 <div className="row">  
                     <Live />
+                    <PerCore />
                     <Trend />
                 </div>
             </main>

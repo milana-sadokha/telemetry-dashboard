@@ -111,3 +111,32 @@ main {
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
+
+.per-core {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.core {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.core-bar {
+  flex: 1;
+  display: flex;
+  height: 10px;
+  background: var(--bg);
+}
+
+.core-user {
+  background: var(--accent);
+}
+
+.core-system {
+  background: #c084d8;
+}
