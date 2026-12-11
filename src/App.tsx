@@ -3,6 +3,7 @@ import Card from './Card'
 import Live from './Live'
 import Trend from './Trend'
 import PerCore from './PerCore'
+import CpuTime from './CpuTime'
 
 function App() {
     return (
@@ -21,6 +22,7 @@ function App() {
                 <div className="row">  
                     <Live />
                     <PerCore />
+                    <CpuTime />
                     <Trend />
                 </div>
             </main>
