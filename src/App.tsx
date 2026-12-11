@@ -1,5 +1,6 @@
 import Menu  from './Menu'
 import Card from './Card'
+import Live from './Live'
 
 function App() {
     return (
@@ -15,6 +16,7 @@ function App() {
                     <Card name="FPS" value="60" />
                     <Card name="Temperatura" value="70°C" />
                 </div>
+                <Live />    
             </main>
         </div>
     )

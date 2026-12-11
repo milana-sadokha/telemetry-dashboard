@@ -64,3 +64,28 @@ main {
   font-size: 30px;
   font-weight: bold;
 }
+
+.live {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.live-value {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.bar {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+}
+
+.bar-fill {
+  height: 6px;
+  background: var(--accent);
+  border-radius: 3px;
+}
