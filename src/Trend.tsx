@@ -22,6 +22,10 @@ function Trend() {
                     </svg>
                 </div>
             ))}
+            <div className="time-axis">
+                <span>5 min temu</span>
+                <span>teraz</span>
+            </div>
 
         </section>
     )

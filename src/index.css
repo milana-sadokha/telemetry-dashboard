@@ -114,6 +114,7 @@ main {
 .chart {
   width: 100%;
   height: 50px;
+  border-bottom: 1px solid var(--line);
 }
 
 .chart polyline {
@@ -230,4 +231,12 @@ main {
   color: var(--muted);
   font-size: 14px;
   margin: 0 0 20px;
+}
+
+.time-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
 }
