@@ -170,3 +170,58 @@ main {
 .core-system {
   background: var(--system);
 }
+
+:root[data-theme='dark'] {
+  --bg: #242528;
+  --card: #3c3e42;
+  --text: #ffffff;
+  --muted: #aeaeae;
+  --line: #585a62;
+  --accent: #00c7fd;
+  --on-accent: #000000;
+
+  --cpu: #00c7fd;
+  --ram: #b9d6e5;
+  --gpu: #cc94da;
+  --fps: #9fd541;
+
+  --user: #00c7fd;
+  --system: #548fad;
+}
+
+.menu-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.theme-switch button {
+  flex: 1;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-switch .on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.menu-footer small {
+  text-align: center;
+  color: var(--muted);
+}
