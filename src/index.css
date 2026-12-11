@@ -236,7 +236,37 @@ main {
 .time-axis {
   display: flex;
   justify-content: space-between;
+  padding-left: 0 42px 0 78px;
   color: var(--muted);
   font-size: 12px;
   margin-top: 8px;
+}
+
+.chart-row {
+  display: flex;
+  gap: 8px;
+}
+
+.scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 36px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chart-row .chart {
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-label {
+  width: 70px;
+  font-size: 12px;
+}
+
+.chart-label strong {
+  font-size: 15px;
 }
