@@ -11,7 +11,7 @@ import Hardware from './Hardware'
 
 function App() {
   const [theme, setTheme] = useState('light')
-  const { metrics, connected } = useMetrics()
+  const { metrics, history, connected } = useMetrics()
   const cpuText = metrics ? `${Math.round(metrics.cpu)}%` : '52%'
   const ramText = metrics ? `${Math.round(metrics.ram)}%` : '60%'
 
@@ -34,7 +34,7 @@ function App() {
           <Card name="FPS" value="26,2" />
         </div>
         <div className="row">
-          <Trend />
+          <Trend cpu={history.cpu} ram={history.ram} />
           <Live />
         </div>
         <div className="row">

@@ -1,13 +1,14 @@
 import { useState, type MouseEvent } from 'react'
 
-const lines = [
-  { name: 'CPU', unit: '%', color: 'var(--cpu)', data: [40, 55, 48, 70, 52, 60, 45, 52] },
-  { name: 'RAM', unit: '%', color: 'var(--ram)', data: [58, 59, 59, 60, 60, 61, 60, 60] },
-  { name: 'GPU/NPU', unit: '%', color: 'var(--gpu)', data: [20, 35, 28, 45, 30, 38, 25, 30] },
-  { name: 'FPS', unit: '', color: 'var(--fps)', data: [25, 27, 26, 28, 24, 26, 27, 26] },
-]
+const demoCpu = [40, 55, 48, 70, 52, 60, 45, 52]
+const demoRam = [58, 59, 59, 60, 60, 61, 60, 60]
+const demoGpu = [20, 35, 28, 45, 30, 38, 25, 30]
+const demoFps = [25, 27, 26, 28, 24, 26, 27, 26]
 
-const points = lines[0].data.length
+type TrendProps = {
+  cpu: number[]
+  ram: number[]
+}
 
 function toPoints(data: number[]) {
   return data
@@ -15,9 +16,16 @@ function toPoints(data: number[]) {
     .join(' ')
 }
 
-function Trend() {
+function Trend({ cpu, ram }: TrendProps) {
   const [layout, setLayout] = useState('horizontal')
   const [hover, setHover] = useState<number | null>(null)
+
+  const lines = [
+    { name: 'CPU', unit: '%', color: 'var(--cpu)', data: cpu.length > 1 ? cpu : demoCpu },
+    { name: 'RAM', unit: '%', color: 'var(--ram)', data: ram.length > 1 ? ram : demoRam },
+    { name: 'GPU/NPU', unit: '%', color: 'var(--gpu)', data: demoGpu },
+    { name: 'FPS', unit: '', color: 'var(--fps)', data: demoFps },
+  ]
 
   function onMove(e: MouseEvent<HTMLDivElement>) {
     const box = e.currentTarget.getBoundingClientRect()
@@ -26,11 +34,10 @@ function Trend() {
       setHover(null)
       return
     }
-    setHover(Math.round(ratio * (points - 1)))
+    setHover(ratio)
   }
 
-  const minutesAgo =
-    hover === null ? '' : (((points - 1 - hover) * 5) / (points - 1)).toFixed(1).replace('.', ',')
+  const minutesAgo = hover === null ? '' : ((1 - hover) * 5).toFixed(1).replace('.', ',')
 
   return (
     <section className="card trend">
@@ -58,7 +65,10 @@ function Trend() {
             <div key={line.name} className="chart-row">
               <div className="chart-label">
                 <div className="card-name">{line.name}</div>
-                <strong>{line.data[line.data.length - 1]}{line.unit}</strong>
+                <strong>
+                  {Math.round(line.data[line.data.length - 1])}
+                  {line.unit}
+                </strong>
               </div>
               <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="chart">
                 <polyline points={toPoints(line.data)} style={{ stroke: line.color }} />
@@ -93,13 +103,14 @@ function Trend() {
         {hover !== null && (
           <div
             className="hover-line"
-            style={{ left: `calc(78px + (100% - 120px) * ${hover / (points - 1)})` }}
+            style={{ left: `calc(78px + (100% - 120px) * ${hover})` }}
           >
-            <div className={hover > points / 2 ? 'tooltip flip' : 'tooltip'}>
-              <strong>{hover === points - 1 ? 'teraz' : `${minutesAgo} min temu`}</strong>
+            <div className={hover > 0.5 ? 'tooltip flip' : 'tooltip'}>
+              <strong>{hover > 0.98 ? 'teraz' : `${minutesAgo} min temu`}</strong>
               {lines.map((line) => (
                 <div key={line.name}>
-                  {line.name} {line.data[hover]}{line.unit}
+                  {line.name} {Math.round(line.data[Math.round(hover * (line.data.length - 1))])}
+                  {line.unit}
                 </div>
               ))}
             </div>
