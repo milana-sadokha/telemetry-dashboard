@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useMetrics } from './useMetrics'
 import Menu from './Menu'
 import Card from './Card'
 import Live from './Live'
@@ -7,8 +8,12 @@ import PerCore from './PerCore'
 import CpuTime from './CpuTime'
 import Hardware from './Hardware'
 
+
 function App() {
   const [theme, setTheme] = useState('light')
+  const { metrics, connected } = useMetrics()
+  const cpuText = metrics ? `${Math.round(metrics.cpu)}%` : '52%'
+  const ramText = metrics ? `${Math.round(metrics.ram)}%` : '60%'
 
     function chooseTheme(next: string) {
     setTheme(next)
@@ -20,11 +25,11 @@ function App() {
       <Menu theme={theme} onChange={chooseTheme} />
       <main>
         <h1>Mój dashboard</h1>
-        <p>dane przykładowe</p>
+        <p>{connected ? 'dane na żywo' : 'dane przykładowe'}</p>
         <Hardware cpu="Intel® Core™ i5-9300H • 4C/8T" ram="8 GB" gpu="wykryty" npu="brak" />
         <div className="cards">
-          <Card name="CPU" value="52%" />
-          <Card name="RAM" value="60%" />
+          <Card name="CPU" value={cpuText} />
+          <Card name="RAM" value={ramText} />
           <Card name="GPU/NPU" value="30%" />
           <Card name="FPS" value="26,2" />
         </div>
