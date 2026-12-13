@@ -33,7 +33,7 @@ function PerCore({ cores }: PerCoreProps) {
           </span>
           <span>
             <i className="dot" style={{ background: 'var(--line)' }} />
-            line
+            idle 
           </span>
         </div>
       </div>

@@ -505,3 +505,36 @@ button.pill {
   grid-template-columns: 1fr 1fr;
   gap: 10px 28px;
 }
+
+.chart .line {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart .area {
+  stroke: none;
+}
+
+.chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart.tall {
+  height: 220px;
+}
+
+.legend {
+  flex-wrap: wrap;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tooltip .dot {
+  margin-right: 6px;
+}
