@@ -8,6 +8,7 @@ const demoFps = [25, 27, 26, 28, 24, 26, 27, 26]
 type TrendProps = {
   cpu: number[]
   ram: number[]
+  live: boolean
 }
 
 function toPoints(data: number[]) {
@@ -16,16 +17,17 @@ function toPoints(data: number[]) {
     .join(' ')
 }
 
-function Trend({ cpu, ram }: TrendProps) {
+function Trend({ cpu, ram, live }: TrendProps) {
   const [layout, setLayout] = useState('horizontal')
   const [hover, setHover] = useState<number | null>(null)
 
   const lines = [
-    { name: 'CPU', unit: '%', color: 'var(--cpu)', data: cpu.length > 1 ? cpu : demoCpu },
-    { name: 'RAM', unit: '%', color: 'var(--ram)', data: ram.length > 1 ? ram : demoRam },
-    { name: 'GPU/NPU', unit: '%', color: 'var(--gpu)', data: demoGpu },
-    { name: 'FPS', unit: '', color: 'var(--fps)', data: demoFps },
+    { name: 'CPU', unit: '%', color: 'var(--cpu)', data: cpu.length > 1 ? cpu : demoCpu, na: false },
+    { name: 'RAM', unit: '%', color: 'var(--ram)', data: ram.length > 1 ? ram : demoRam, na: false },
+    { name: 'GPU/NPU', unit: '%', color: 'var(--gpu)', data: demoGpu, na: live },
+    { name: 'FPS', unit: '', color: 'var(--fps)', data: demoFps, na: live },
   ]
+  const drawn = lines.filter((line) => !line.na)
 
   function onMove(e: MouseEvent<HTMLDivElement>) {
     const box = e.currentTarget.getBoundingClientRect()
@@ -65,13 +67,14 @@ function Trend({ cpu, ram }: TrendProps) {
             <div key={line.name} className="chart-row">
               <div className="chart-label">
                 <div className="card-name">{line.name}</div>
-                <strong>
-                  {Math.round(line.data[line.data.length - 1])}
-                  {line.unit}
+                <strong className={line.na ? 'na' : ''}>
+                  {line.na ? 'N/A' : `${Math.round(line.data[line.data.length - 1])}${line.unit}`}
                 </strong>
               </div>
               <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="chart">
-                <polyline points={toPoints(line.data)} style={{ stroke: line.color }} />
+                {!line.na && (
+                  <polyline points={toPoints(line.data)} style={{ stroke: line.color }} />
+                )}
               </svg>
               <div className="scale">
                 <span>100{line.unit}</span>
@@ -82,14 +85,14 @@ function Trend({ cpu, ram }: TrendProps) {
         ) : (
           <div className="chart-row">
             <div className="chart-label">
-              {lines.map((line) => (
+              {drawn.map((line) => (
                 <div key={line.name} style={{ color: line.color }}>
                   {line.name}
                 </div>
               ))}
             </div>
             <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="chart tall">
-              {lines.map((line) => (
+              {drawn.map((line) => (
                 <polyline key={line.name} points={toPoints(line.data)} style={{ stroke: line.color }} />
               ))}
             </svg>
@@ -109,8 +112,10 @@ function Trend({ cpu, ram }: TrendProps) {
               <strong>{hover > 0.98 ? 'teraz' : `${minutesAgo} min temu`}</strong>
               {lines.map((line) => (
                 <div key={line.name}>
-                  {line.name} {Math.round(line.data[Math.round(hover * (line.data.length - 1))])}
-                  {line.unit}
+                  {line.name}{' '}
+                  {line.na
+                    ? 'N/A'
+                    : `${Math.round(line.data[Math.round(hover * (line.data.length - 1))])}${line.unit}`}
                 </div>
               ))}
             </div>

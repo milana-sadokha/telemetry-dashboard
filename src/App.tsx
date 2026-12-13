@@ -26,7 +26,16 @@ function App() {
       <main>
         <h1>Mój dashboard</h1>
         <p>{connected ? 'dane na żywo' : 'dane przykładowe'}</p>
-        <Hardware cpu="Intel® Core™ i5-9300H • 4C/8T" ram="8 GB" gpu="wykryty" npu="brak" />
+        {metrics ? (
+  <Hardware
+    cpu={`${metrics.cores.length} wątków`}
+    ram={`${metrics.ramTotalGb} GB`}
+    gpu="N/A"
+    npu="N/A"
+  />
+) : (
+  <Hardware cpu="Intel® Core™ i5-9300H • 4C/8T" ram="8 GB" gpu="wykryty" npu="brak" />
+)}
         <div className="cards">
           <Card name="CPU" value={cpuText} />
           <Card name="RAM" value={ramText} />
@@ -34,7 +43,7 @@ function App() {
           <Card name="FPS" value={connected ? 'N/A' : '26,2'} />
         </div>
         <div className="row">
-          <Trend cpu={history.cpu} ram={history.ram} />
+          <Trend cpu={history.cpu} ram={history.ram} live={connected} />
           <Live live={connected} />
         </div>
         <div className="row">
