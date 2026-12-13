@@ -1,25 +1,34 @@
-const cores = [
-  { name: 'Core 1', user: 20, system: 9 },
-  { name: 'Core 2', user: 30, system: 12 },
-  { name: 'Core 3', user: 40, system: 15 },
-  { name: 'Core 4', user: 50, system: 18 },
-  { name: 'Core 5', user: 60, system: 21 },
-  { name: 'Core 6', user: 70, system: 24 },
-  { name: 'Core 7', user: 80, system: 27 },
+import type { Core } from './useMetrics'
+
+const demoCores: Core[] = [
+  { name: 'CPU 0', user: 33, system: 12 },
+  { name: 'CPU 1', user: 42, system: 16 },
+  { name: 'CPU 2', user: 36, system: 14 },
+  { name: 'CPU 3', user: 45, system: 17 },
+  { name: 'CPU 4', user: 35, system: 13 },
+  { name: 'CPU 5', user: 40, system: 15 },
+  { name: 'CPU 6', user: 32, system: 12 },
+  { name: 'CPU 7', user: 40, system: 14 },
 ]
 
-function PerCore() {
+type PerCoreProps = {
+  cores: Core[]
+}
+
+function PerCore({ cores }: PerCoreProps) {
+  const list = cores.length > 0 ? cores : demoCores
+
   return (
     <section className="card per-core">
-      <strong>Per Core (fioletowy: user, różowy: system)</strong>
-      {cores.map((core) => (
+      <strong>Per core (niebieski: user, błękitny: system)</strong>
+      {list.map((core) => (
         <div key={core.name} className="core">
           <span>{core.name}</span>
           <div className="core-bar">
             <div className="core-user" style={{ width: `${core.user}%` }} />
             <div className="core-system" style={{ width: `${core.system}%` }} />
           </div>
-          <span>{core.user + core.system}%</span>
+          <span>{Math.round(core.user + core.system)}%</span>
         </div>
       ))}
     </section>

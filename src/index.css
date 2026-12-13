@@ -336,3 +336,12 @@ main {
   left: auto;
   right: 10px;
 }
+
+.core span:first-child {
+  width: 50px;
+}
+
+.core span:last-child {
+  width: 44px;
+  text-align: right;
+}

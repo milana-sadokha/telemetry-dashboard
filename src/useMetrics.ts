@@ -9,9 +9,16 @@ type Sample = {
   value: number
 }
 
+export type Core = {
+  name: string
+  user: number
+  system: number
+}
+
 export type Metrics = {
   cpu: number
   ram: number
+  cores: Core[]
 }
 
 export type History = {
@@ -26,6 +33,22 @@ function pick(samples: Sample[], name: string, cpu?: string) {
 
 function round1(value: number) {
   return Math.round(value * 10) / 10
+}
+
+function readCores(samples: Sample[]): Core[] {
+  const ids = Array.from(
+    new Set(
+      samples
+        .filter((s) => s.name === 'cpu_usage_user' && s.labels.cpu !== 'cpu-total')
+        .map((s) => s.labels.cpu),
+    ),
+  ).sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)))
+
+  return ids.map((id) => ({
+    name: id.replace('cpu', 'CPU '),
+    user: round1(pick(samples, 'cpu_usage_user', id)),
+    system: round1(pick(samples, 'cpu_usage_system', id)),
+  }))
 }
 
 export function useMetrics() {
@@ -46,7 +69,7 @@ export function useMetrics() {
 
       const cpu = round1(100 - pick(samples, 'cpu_usage_idle', 'cpu-total'))
       const ram = round1(pick(samples, 'mem_used_percent'))
-      setMetrics({ cpu, ram })
+      setMetrics({ cpu, ram, cores: readCores(samples) })
 
       const now = Date.now()
       if (now - lastAdded.current >= 1000) {

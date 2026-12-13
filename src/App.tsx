@@ -38,7 +38,7 @@ function App() {
           <Live />
         </div>
         <div className="row">
-          <PerCore />
+          <PerCore cores={metrics ? metrics.cores : []} />
           <CpuTime />
         </div>
       </main>
