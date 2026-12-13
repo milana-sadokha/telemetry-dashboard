@@ -38,7 +38,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', sans-serif;
 }
 
 /* ---------- układ strony ---------- */
