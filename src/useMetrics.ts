@@ -18,6 +18,8 @@ export type Core = {
 export type Metrics = {
   cpu: number
   ram: number
+  user: number
+  system: number
   cores: Core[]
 }
 
@@ -69,7 +71,9 @@ export function useMetrics() {
 
       const cpu = round1(100 - pick(samples, 'cpu_usage_idle', 'cpu-total'))
       const ram = round1(pick(samples, 'mem_used_percent'))
-      setMetrics({ cpu, ram, cores: readCores(samples) })
+      const user = round1(pick(samples, 'cpu_usage_user', 'cpu-total'))
+      const system = round1(pick(samples, 'cpu_usage_system', 'cpu-total'))
+      setMetrics({ cpu, ram, user, system, cores: readCores(samples) })
 
       const now = Date.now()
       if (now - lastAdded.current >= 1000) {

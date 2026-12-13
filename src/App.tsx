@@ -39,7 +39,7 @@ function App() {
         </div>
         <div className="row">
           <PerCore cores={metrics ? metrics.cores : []} />
-          <CpuTime />
+          <CpuTime user={metrics ? metrics.user : 38} system={metrics ? metrics.system : 14} />
         </div>
       </main>
     </div>
