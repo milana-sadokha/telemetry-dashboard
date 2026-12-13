@@ -345,3 +345,7 @@ main {
   width: 44px;
   text-align: right;
 }
+
+.na {
+  color: var(--muted);
+}

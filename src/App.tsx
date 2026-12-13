@@ -30,12 +30,12 @@ function App() {
         <div className="cards">
           <Card name="CPU" value={cpuText} />
           <Card name="RAM" value={ramText} />
-          <Card name="GPU/NPU" value="30%" />
-          <Card name="FPS" value="26,2" />
+          <Card name="GPU/NPU" value={connected ? 'N/A' : '30%'} />
+          <Card name="FPS" value={connected ? 'N/A' : '26,2'} />
         </div>
         <div className="row">
           <Trend cpu={history.cpu} ram={history.ram} />
-          <Live />
+          <Live live={connected} />
         </div>
         <div className="row">
           <PerCore cores={metrics ? metrics.cores : []} />
