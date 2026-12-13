@@ -1,9 +1,5 @@
 import { useState, type MouseEvent } from 'react'
-
-const demoCpu = [40, 55, 48, 70, 52, 60, 45, 52]
-const demoRam = [58, 59, 59, 60, 60, 61, 60, 60]
-const demoGpu = [20, 35, 28, 45, 30, 38, 25, 30]
-const demoFps = [25, 27, 26, 28, 24, 26, 27, 26]
+import { demoCpu, demoRam, demoGpu, demoFps } from './demoData'
 
 const LABEL = 78 
 const SCALE = 42

@@ -70,10 +70,10 @@ export function useMetrics() {
       const samples: Sample[] = data.metrics ?? []
       if (samples.length === 0) return
 
-      const cpu = round1(100 - pick(samples, 'cpu_usage_idle', 'cpu-total'))
-      const ram = round1(pick(samples, 'mem_used_percent'))
       const user = round1(pick(samples, 'cpu_usage_user', 'cpu-total'))
       const system = round1(pick(samples, 'cpu_usage_system', 'cpu-total'))
+      const cpu = round1(user + system)
+      const ram = round1(pick(samples, 'mem_used_percent'))
       const ramTotalGb = Math.round(pick(samples, 'mem_total') / 1e9)
       setMetrics({ cpu, ram, ramTotalGb, user, system, cores: readCores(samples) })
 

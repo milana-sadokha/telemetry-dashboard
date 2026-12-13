@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useMetrics, type History, type Metrics } from './useMetrics'
+import { demoCpu, demoRam, demoGpu, demoFps } from './demoData'
 import Menu from './Menu'
 import Card from './Card'
 import Live from './Live'
@@ -13,11 +14,6 @@ type Mode = 'live' | 'demo'
 type Snapshot = { metrics: Metrics | null; history: History }
 
 const empty: Snapshot = { metrics: null, history: { cpu: [], ram: [] } }
-
-const demoCpu = [40, 55, 48, 70, 52, 60, 45, 52]
-const demoRam = [58, 59, 59, 60, 60, 61, 60, 60]
-const demoGpu = [20, 35, 28, 45, 30, 38, 25, 30]
-const demoFps = [25, 27, 26, 28, 24, 26, 27, 26]
 
 function App() {
   const [theme, setTheme] = useState('light')
@@ -99,7 +95,11 @@ function App() {
 
         <div className="row">
           <PerCore cores={metrics ? metrics.cores : []} />
-          <CpuTime user={metrics ? metrics.user : 38} system={metrics ? metrics.system : 14} />
+          <CpuTime
+            total={metrics ? metrics.cpu : 52}
+            user={metrics ? metrics.user : 38}
+            system={metrics ? metrics.system : 14}
+          />
         </div>
       </main>
     </div>
