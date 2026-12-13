@@ -383,3 +383,72 @@ main {
   justify-content: space-between;
   font-size: 13px;
 }
+
+:root {
+  --ok: #008a00;
+  --bad: #d13438;
+}
+
+:root[data-theme='dark'] {
+  --ok: #4cc26a;
+  --bad: #ff6b6b;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.topbar h1 {
+  margin: 0 0 6px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+button.pill {
+  cursor: pointer;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.bad {
+  color: var(--bad);
+}
+
+.status.demo {
+  color: var(--muted);
+}
+
+.chart polygon {
+  stroke: none;
+}
+
+.baseline {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}

@@ -9,6 +9,7 @@ type TrendProps = {
   cpu: number[]
   ram: number[]
   live: boolean
+  range: number
 }
 
 function toPoints(data: number[]) {
@@ -17,7 +18,7 @@ function toPoints(data: number[]) {
     .join(' ')
 }
 
-function Trend({ cpu, ram, live }: TrendProps) {
+function Trend({ cpu, ram, live, range }: TrendProps) {
   const [layout, setLayout] = useState('horizontal')
   const [hover, setHover] = useState<number | null>(null)
 
@@ -39,7 +40,7 @@ function Trend({ cpu, ram, live }: TrendProps) {
     setHover(ratio)
   }
 
-  const minutesAgo = hover === null ? '' : ((1 - hover) * 5).toFixed(1).replace('.', ',')
+  const minutesAgo = hover === null ? '' : ((1 - hover) * range).toFixed(1).replace('.', ',')
 
   return (
     <section className="card trend">
@@ -63,7 +64,7 @@ function Trend({ cpu, ram, live }: TrendProps) {
 
       <div className="chart-area" onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
         {layout === 'horizontal' ? (
-          lines.map((line) => (
+          lines.map((line, i) => (
             <div key={line.name} className="chart-row">
               <div className="chart-label">
                 <div className="card-name">{line.name}</div>
@@ -72,8 +73,22 @@ function Trend({ cpu, ram, live }: TrendProps) {
                 </strong>
               </div>
               <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="chart">
-                {!line.na && (
-                  <polyline points={toPoints(line.data)} style={{ stroke: line.color }} />
+                <defs>
+                  <linearGradient id={`fill-${i}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" style={{ stopColor: line.color, stopOpacity: 0.3 }} />
+                    <stop offset="1" style={{ stopColor: line.color, stopOpacity: 0 }} />
+                  </linearGradient>
+                </defs>
+                {line.na ? (
+                  <line className="baseline" x1="0" y1="58" x2="300" y2="58" />
+                ) : (
+                  <>
+                    <polygon
+                      points={`${toPoints(line.data)} 300,60 0,60`}
+                      fill={`url(#fill-${i})`}
+                    />
+                    <polyline points={toPoints(line.data)} style={{ stroke: line.color }} />
+                  </>
                 )}
               </svg>
               <div className="scale">
@@ -104,10 +119,7 @@ function Trend({ cpu, ram, live }: TrendProps) {
         )}
 
         {hover !== null && (
-          <div
-            className="hover-line"
-            style={{ left: `calc(78px + (100% - 120px) * ${hover})` }}
-          >
+          <div className="hover-line" style={{ left: `calc(78px + (100% - 120px) * ${hover})` }}>
             <div className={hover > 0.5 ? 'tooltip flip' : 'tooltip'}>
               <strong>{hover > 0.98 ? 'teraz' : `${minutesAgo} min temu`}</strong>
               {lines.map((line) => (
@@ -124,7 +136,7 @@ function Trend({ cpu, ram, live }: TrendProps) {
       </div>
 
       <div className="time-axis">
-        <span>5 min temu</span>
+        <span>{range} min temu</span>
         <span>teraz</span>
       </div>
     </section>

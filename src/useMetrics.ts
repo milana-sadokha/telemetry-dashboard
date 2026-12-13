@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const STREAM_URL = 'http://127.0.0.1:9090/metrics/stream'
-const MAX_POINTS = 300
+const MAX_POINTS = 900
 
 type Sample = {
   name: string
