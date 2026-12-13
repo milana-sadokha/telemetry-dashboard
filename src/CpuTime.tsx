@@ -45,7 +45,10 @@ function CpuTime({ user, system }: CpuTimeProps) {
       </svg>
       {parts.map((part) => (
         <div key={part.name} className="legend-row">
-          <span>{part.name}</span>
+          <span className="legend-name">
+            <i className="dot" style={{ background: part.color }} />
+            {part.name}
+          </span>
           <strong>{Math.round(part.value)}%</strong>
         </div>
       ))}

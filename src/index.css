@@ -452,3 +452,56 @@ button.pill {
   stroke-dasharray: 4 4;
   vector-effect: non-scaling-stroke;
 }
+
+.spark {
+  width: 100%;
+  height: 36px;
+  display: block;
+  margin-top: 8px;
+}
+
+.spark polyline {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.spark polygon {
+  stroke: none;
+}
+
+.per-core-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.legend span,
+.legend-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.core-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 28px;
+}

@@ -14,6 +14,11 @@ type Snapshot = { metrics: Metrics | null; history: History }
 
 const empty: Snapshot = { metrics: null, history: { cpu: [], ram: [] } }
 
+const demoCpu = [40, 55, 48, 70, 52, 60, 45, 52]
+const demoRam = [58, 59, 59, 60, 60, 61, 60, 60]
+const demoGpu = [20, 35, 28, 45, 30, 38, 25, 30]
+const demoFps = [25, 27, 26, 28, 24, 26, 27, 26]
+
 function App() {
   const [theme, setTheme] = useState('light')
   const [mode, setMode] = useState<Mode>('live')
@@ -30,6 +35,8 @@ function App() {
 
   const cpuText = metrics ? `${Math.round(metrics.cpu)}%` : '52%'
   const ramText = metrics ? `${Math.round(metrics.ram)}%` : '60%'
+  const sparkCpu = history.cpu.length > 1 ? history.cpu.slice(-60) : demoCpu
+  const sparkRam = history.ram.length > 1 ? history.ram.slice(-60) : demoRam
 
   function chooseTheme(next: string) {
     setTheme(next)
@@ -74,10 +81,10 @@ function App() {
         </div>
 
         <div className="cards">
-          <Card name="CPU" value={cpuText} />
-          <Card name="RAM" value={ramText} />
-          <Card name="GPU/NPU" value={live ? 'N/A' : '30%'} />
-          <Card name="FPS" value={live ? 'N/A' : '26,2'} />
+          <Card name="CPU" value={cpuText} data={sparkCpu} color="var(--cpu)" />
+          <Card name="RAM" value={ramText} data={sparkRam} color="var(--ram)" />
+          <Card name="GPU/NPU" value={live ? 'N/A' : '30%'} data={demoGpu} color="var(--gpu)" />
+          <Card name="FPS" value={live ? 'N/A' : '26,2'} data={demoFps} color="var(--fps)" />
         </div>
 
         <div className="row">

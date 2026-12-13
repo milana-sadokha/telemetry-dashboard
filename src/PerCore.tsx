@@ -20,17 +20,39 @@ function PerCore({ cores }: PerCoreProps) {
 
   return (
     <section className="card per-core">
-      <strong>Per core (niebieski: user, błękitny: system)</strong>
-      {list.map((core) => (
-        <div key={core.name} className="core">
-          <span>{core.name}</span>
-          <div className="core-bar">
-            <div className="core-user" style={{ width: `${core.user}%` }} />
-            <div className="core-system" style={{ width: `${core.system}%` }} />
-          </div>
-          <span>{Math.round(core.user + core.system)}%</span>
+      <div className="per-core-header">
+        <strong>Per core</strong>
+        <div className="legend">
+          <span>
+            <i className="dot" style={{ background: 'var(--user)' }} />
+            user
+          </span>
+          <span>
+            <i className="dot" style={{ background: 'var(--system)' }} />
+            system
+          </span>
+          <span>
+            <i className="dot" style={{ background: 'var(--line)' }} />
+            line
+          </span>
         </div>
-      ))}
+      </div>
+
+      <div
+        className="core-grid"
+        style={{ gridTemplateRows: `repeat(${Math.ceil(list.length / 2)}, auto)` }}
+      >
+        {list.map((core) => (
+          <div key={core.name} className="core">
+            <span>{core.name}</span>
+            <div className="core-bar">
+              <div className="core-user" style={{ width: `${core.user}%` }} />
+              <div className="core-system" style={{ width: `${core.system}%` }} />
+            </div>
+            <span>{Math.round(core.user + core.system)}%</span>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }
