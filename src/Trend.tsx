@@ -51,7 +51,7 @@ function Trend({ cpu, ram, live, range }: TrendProps) {
     return line.na ? 'N/A' : `${Math.round(line.data[line.data.length - 1])}${line.unit}`
   }
 
-  const minutesAgo = hover === null ? '' : ((1 - hover) * range).toFixed(1).replace('.', ',')
+  const minutesAgo = hover === null ? '' : ((1 - hover) * range).toFixed(1)
 
   return (
     <section className="card trend">
@@ -62,13 +62,13 @@ function Trend({ cpu, ram, live, range }: TrendProps) {
             className={layout === 'horizontal' ? 'on' : ''}
             onClick={() => setLayout('horizontal')}
           >
-            Poziomo
+            Horizontal
           </button>
           <button
             className={layout === 'vertical' ? 'on' : ''}
             onClick={() => setLayout('vertical')}
           >
-            Pionowo
+            Vertical
           </button>
         </div>
       </div>
@@ -170,7 +170,7 @@ function Trend({ cpu, ram, live, range }: TrendProps) {
             style={{ left: `calc(${left}px + (100% - ${left + SCALE}px) * ${hover})` }}
           >
             <div className={hover > 0.5 ? 'tooltip flip' : 'tooltip'}>
-              <strong>{hover > 0.98 ? 'teraz' : `${minutesAgo} min temu`}</strong>
+              <strong>{hover > 0.98 ? 'now' : `${minutesAgo} min ago`}</strong>
               {lines.map((line) => (
                 <div key={line.name}>
                   <i className="dot" style={{ background: line.color }} />
@@ -186,12 +186,12 @@ function Trend({ cpu, ram, live, range }: TrendProps) {
       </div>
 
       {layout === 'vertical' && !live && (
-        <small className="note">FPS jest przeskalowane: 100% na osi to 60 klatek na sekundę.</small>
+        <small className="note">FPS is scaled: 100% on the axis equals 60 frames per second.</small>
       )}
 
       <div className="time-axis" style={{ paddingLeft: left }}>
-        <span>{range} min temu</span>
-        <span>teraz</span>
+        <span>{range} min ago</span>
+        <span>now</span>
       </div>
     </section>
   )

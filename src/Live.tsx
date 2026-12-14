@@ -1,7 +1,7 @@
 const rows = [
-  { name: 'Temperatura', value: '22°C', percent: 62 },
-  { name: 'Częstotliwość', value: '3,47 GHz', percent: 75 },
-  { name: 'Pobór mocy', value: '39 W', percent: 65 },
+  { name: 'Temperature', value: '22°C', percent: 62 },
+  { name: 'Frequency', value: '3.47 GHz', percent: 75 },
+  { name: 'Power draw', value: '39 W', percent: 65 },
 ]
 
 type LiveProps = {
@@ -11,7 +11,7 @@ type LiveProps = {
 function Live({ live }: LiveProps) {
   return (
     <section className="card live">
-      <strong>Na żywo</strong>
+      <strong>Sensors</strong>
       {rows.map((row) => (
         <div key={row.name}>
           <div className="card-name">{row.name}</div>
@@ -21,7 +21,7 @@ function Live({ live }: LiveProps) {
           </div>
         </div>
       ))}
-      {live && <small className="card-name">Brak czujników na tym komputerze</small>}
+      {live && <small className="card-name">No sensors on this computer</small>}
     </section>
   )
 }

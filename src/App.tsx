@@ -54,16 +54,16 @@ function App() {
       <main>
         <div className="topbar">
           <div>
-            <h1>Mój dashboard</h1>
+            <h1>Dashboard</h1>
             {metrics ? (
               <Hardware
-                cpu={`${metrics.cores.length} wątków`}
+                cpu={`${metrics.cores.length} threads`}
                 ram={`${metrics.ramTotalGb} GB`}
                 gpu="N/A"
                 npu="N/A"
               />
             ) : (
-              <Hardware cpu="Intel® Core™ i5-9300H • 4C/8T" ram="8 GB" gpu="wykryty" npu="brak" />
+              <Hardware cpu="Intel® Core™ i5-9300H • 4C/8T" ram="8 GB" gpu="detected" npu="none" />
             )}
           </div>
           <Controls
@@ -80,7 +80,7 @@ function App() {
           <Card name="CPU" value={cpuText} data={sparkCpu} color="var(--cpu)" />
           <Card name="RAM" value={ramText} data={sparkRam} color="var(--ram)" />
           <Card name="GPU/NPU" value={live ? 'N/A' : '30%'} data={demoGpu} color="var(--gpu)" />
-          <Card name="FPS" value={live ? 'N/A' : '26,2'} data={demoFps} color="var(--fps)" />
+          <Card name="FPS" value={live ? 'N/A' : '26.2'} data={demoFps} color="var(--fps)" />
         </div>
 
         <div className="row">

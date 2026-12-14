@@ -1,4 +1,4 @@
-const items = ['Dashboard', 'Trend', 'Per core', 'Pamięć', 'Ustawienia']
+const items = ['Dashboard', 'Trend', 'Per core', 'Memory', 'Settings']
 
 type MenuProps = {
   theme: string

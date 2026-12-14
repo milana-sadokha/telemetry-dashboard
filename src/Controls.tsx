@@ -11,7 +11,7 @@ const ranges = [1, 5, 15]
 
 function Controls({ mode, connected, range, onRange, paused, onPause }: ControlsProps) {
   const state = mode === 'demo' ? 'demo' : connected ? 'ok' : 'bad'
-  const text = mode === 'demo' ? 'Demo' : connected ? 'Połączono' : 'Rozłączono'
+  const text = mode === 'demo' ? 'Demo' : connected ? 'Connected' : 'Disconnected'
 
   return (
     <div className="controls">
@@ -26,7 +26,7 @@ function Controls({ mode, connected, range, onRange, paused, onPause }: Controls
         ))}
       </div>
       <button className="pill" onClick={onPause}>
-        {paused ? '▶ Wznów' : '❙❙ Wstrzymaj'}
+        {paused ? '▶ Resume' : '❙❙ Pause'}
       </button>
     </div>
   )

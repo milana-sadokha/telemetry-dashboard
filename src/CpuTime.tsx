@@ -20,7 +20,7 @@ function CpuTime({ total, user, system }: CpuTimeProps) {
 
   return (
     <section className="card cputime">
-      <strong>Czas CPU</strong>
+      <strong>CPU time</strong>
       <svg viewBox="0 0 100 100" className="donut">
         {parts.map((part) => {
           const offset = (LENGTH * used) / 100

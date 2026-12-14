@@ -1,4 +1,5 @@
 :root {
+  --fs: 1.12;
   --bg: #ffffff;
   --card: #f4f5f5;
   --text: #000000;
@@ -39,6 +40,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Plus Jakarta Sans Variable', sans-serif;
+  font-size: calc(16px * var(--fs));
 }
 
 /* ---------- układ strony ---------- */
@@ -84,7 +86,7 @@ main {
 /* ---------- menu ---------- */
 
 .menu {
-  width: 180px;
+  width: 200px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -150,11 +152,11 @@ main {
 }
 
 .card-name {
-  font-size: 13px;
+  font-size: calc(13px * var(--fs));
 }
 
 .card-value {
-  font-size: 30px;
+  font-size: calc(30px * var(--fs));
   font-weight: bold;
 }
 
@@ -164,11 +166,11 @@ main {
 
 .hardware {
   color: var(--muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--fs));
   margin: 0 0 20px;
 }
 
-/* ---------- Na żywo ---------- */
+/* ---------- Sensors ---------- */
 
 .live {
   display: flex;
@@ -178,7 +180,7 @@ main {
 }
 
 .live-value {
-  font-size: 22px;
+  font-size: calc(22px * var(--fs));
   font-weight: bold;
 }
 
@@ -222,7 +224,7 @@ main {
   color: var(--text);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs));
   cursor: pointer;
 }
 
@@ -248,11 +250,11 @@ main {
 
 .chart-label {
   width: 70px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs));
 }
 
 .chart-label strong {
-  font-size: 15px;
+  font-size: calc(15px * var(--fs));
 }
 
 .chart {
@@ -283,7 +285,7 @@ main {
   width: 34px;
   text-align: right;
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(11px * var(--fs));
 }
 
 .time-axis {
@@ -291,7 +293,7 @@ main {
   justify-content: space-between;
   padding: 0 42px 0 78px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--fs));
 }
 
 .hover-line {
@@ -311,7 +313,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs));
   line-height: 1.5;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -334,11 +336,11 @@ main {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs));
 }
 
 .core span:first-child {
-  width: 50px;
+  width: 56px;
 }
 
 .core span:last-child {
@@ -363,7 +365,7 @@ main {
   background: var(--system);
 }
 
-/* ---------- Czas CPU ---------- */
+/* ---------- CPU time ---------- */
 
 .cputime {
   display: flex;
@@ -381,7 +383,7 @@ main {
 .legend-row {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs));
 }
 
 :root {
@@ -422,7 +424,7 @@ main {
   color: var(--text);
   border-radius: 8px;
   padding: 7px 12px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs));
   font-family: inherit;
 }
 
@@ -481,7 +483,7 @@ button.pill {
 .legend {
   display: flex;
   gap: 14px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs));
 }
 
 .legend span,
@@ -532,7 +534,7 @@ button.pill {
 
 .note {
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--fs));
 }
 
 .tooltip .dot {
