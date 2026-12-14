@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMetrics, type History, type Metrics } from './useMetrics'
-import { demoCpu, demoRam, demoGpu, demoFps } from './demoData'
+import { demoCpu, demoRam, demoGpu, demoFps, last } from './demoData'
 import Menu from './Menu'
 import Card from './Card'
 import Live from './Live'
@@ -29,8 +29,8 @@ function App() {
   const shown = frozen ?? current
   const { metrics, history } = shown
 
-  const cpuText = metrics ? `${Math.round(metrics.cpu)}%` : '52%'
-  const ramText = metrics ? `${Math.round(metrics.ram)}%` : '60%'
+  const cpuText = metrics ? `${Math.round(metrics.cpu)}%` : `${Math.round(last(demoCpu))}%`
+  const ramText = metrics ? `${Math.round(metrics.ram)}%` : `${Math.round(last(demoRam))}%`
   const sparkCpu = history.cpu.length > 1 ? history.cpu.slice(-60) : demoCpu
   const sparkRam = history.ram.length > 1 ? history.ram.slice(-60) : demoRam
 
@@ -79,8 +79,8 @@ function App() {
         <div className="cards">
           <Card name="CPU" value={cpuText} data={sparkCpu} color="var(--cpu)" />
           <Card name="RAM" value={ramText} data={sparkRam} color="var(--ram)" />
-          <Card name="GPU/NPU" value={live ? 'N/A' : '30%'} data={demoGpu} color="var(--gpu)" />
-          <Card name="FPS" value={live ? 'N/A' : '26.2'} data={demoFps} color="var(--fps)" />
+          <Card name="GPU/NPU" value={live ? 'N/A' : `${Math.round(last(demoGpu))}%`} data={demoGpu} color="var(--gpu)" />
+          <Card name="FPS" value={live ? 'N/A' : last(demoFps).toFixed(1)} data={demoFps} color="var(--fps)" />
         </div>
 
         <div className="row">
@@ -96,9 +96,9 @@ function App() {
         <div className="row">
           <PerCore cores={metrics ? metrics.cores : []} />
           <CpuTime
-            total={metrics ? metrics.cpu : 52}
-            user={metrics ? metrics.user : 38}
-            system={metrics ? metrics.system : 14}
+            total={metrics ? metrics.cpu : Math.round(last(demoCpu))}
+            user={metrics ? metrics.user : Math.round(last(demoCpu) * 0.73)}
+            system={metrics ? metrics.system : Math.round(last(demoCpu) * 0.27)}
           />
         </div>
       </main>

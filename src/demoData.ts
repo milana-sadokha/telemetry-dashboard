@@ -9,3 +9,4 @@ export const demoCpu = series(52, 12, 1)
 export const demoRam = series(60, 2, 2)
 export const demoGpu = series(30, 8, 3)
 export const demoFps = series(26, 3, 4)
+export const last = (data: number[]) => data[data.length - 1]

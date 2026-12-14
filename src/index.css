@@ -104,6 +104,7 @@ main {
 .active {
   background: var(--accent);
   color: var(--on-accent);
+  font-weight: 600;
 }
 
 .menu-footer {
